@@ -1,11 +1,9 @@
 package com.FirstProject.Job_Portal.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
 import java.time.LocalDate;
 
 @Entity
-@Data
 @Table(name = "jobs")
 public class job {
 
@@ -21,7 +19,26 @@ public class job {
     private String description;
 
     private String salary;
-    private String type; // FULL_TIME, PART_TIME, INTERNSHIP
-
+    private String type;
     private LocalDate postedDate;
+
+    // Getters
+    public Long getId() { return id; }
+    public String getTitle() { return title; }
+    public String getCompany() { return company; }
+    public String getLocation() { return location; }
+    public String getDescription() { return description; }
+    public String getSalary() { return salary; }
+    public String getType() { return type; }
+    public LocalDate getPostedDate() { return postedDate; }
+
+    // Setters
+    public void setId(Long id) { this.id = id; }
+    public void setTitle(String title) { this.title = title; }
+    public void setCompany(String company) { this.company = company; }
+    public void setLocation(String location) { this.location = location; }
+    public void setDescription(String description) { this.description = description; }
+    public void setSalary(String salary) { this.salary = salary; }
+    public void setType(String type) { this.type = type; }
+    public void setPostedDate(LocalDate postedDate) { this.postedDate = postedDate; }
 }
