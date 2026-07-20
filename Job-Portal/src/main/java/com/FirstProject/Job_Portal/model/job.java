@@ -7,6 +7,12 @@ import java.time.LocalDate;
 @Table(name = "jobs")
 public class job {
 
+    private Long employerId;
+
+    // add getter and setter
+    public Long getEmployerId() { return employerId; }
+    public void setEmployerId(Long employerId) { this.employerId = employerId; }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

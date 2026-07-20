@@ -1,6 +1,8 @@
 package com.FirstProject.Job_Portal.controller;
 
+import com.FirstProject.Job_Portal.model.Application;
 import com.FirstProject.Job_Portal.model.job;
+import com.FirstProject.Job_Portal.repository.ApplicationRepository;
 import com.FirstProject.Job_Portal.repository.JobRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +14,9 @@ import java.util.List;
 @RequestMapping("/api/jobs")
 @CrossOrigin(origins = "*")
 public class JobController {
+
+    @Autowired
+    private ApplicationRepository applicationRepository;
 
     @Autowired
     private JobRepository jobRepository;
@@ -39,9 +44,16 @@ public class JobController {
 
     // DELETE a job by ID
     @DeleteMapping("/{id}")
-    public String deleteJob(@PathVariable Long id) {
+    public ResponseEntity<Object> deleteJob(@PathVariable Long id) {
+        if (!jobRepository.existsById(id)) {
+            return ResponseEntity.status(404).body("Job not found");
+        }
+        // Delete all applications for this job first
+        List<Application> apps = applicationRepository.findByJobId(id);
+        applicationRepository.deleteAll(apps);
+        // Then delete the job
         jobRepository.deleteById(id);
-        return "Job deleted successfully";
+        return ResponseEntity.ok("Job deleted successfully");
     }
 
 
